@@ -1,3 +1,7 @@
+# Create a master VM and X workers VM for a K8s cluster
+# Thiago Melo - 2022
+# https://github.com/reiserfs/k8s
+#
 resource "null_resource" "ansible_run" {
   provisioner "remote-exec" {
     inline = ["sudo yum -y update", "echo Done!"]
@@ -12,7 +16,7 @@ resource "null_resource" "ansible_run" {
   triggers = {
     always_run = "${timestamp()}"
   }
-  
+
   provisioner "local-exec" {
     command = "terraform-ansible-inventory --file terraform.tfstate"
   }
